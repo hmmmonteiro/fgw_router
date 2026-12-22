@@ -12,7 +12,7 @@ It isn't part of the defaults but you can add it by going to:
 and adding:
 
 Repository:<br/>
-`queimadus/fgw_router`<br/>
+`hmmmonteiro/fgw_router`<br/>
 Category:<br/>
 `Integration`
 
