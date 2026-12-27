@@ -8,7 +8,7 @@ Home Assistant device_tracker implementation for Altice Fiber Gateway GR241AG
 Install it from the Home Assistant Marketplace, available since Home Assistant 2026.11:
 
 1. Go to `Settings > Marketplace` and select `Add from link` in the top-right corner.
-2. Paste `https://github.com/queimadus/fgw_router` and select `Add`. If you haven't connected the
+2. Paste `https://github.com/hmmmonteiro/fgw_router` and select `Add`. If you haven't connected the
    Marketplace to GitHub yet, it asks you to. Repositories added from a link require it.
 3. Search for `fgw_router`, open it and select `Install`.
 
