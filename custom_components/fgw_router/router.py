@@ -58,7 +58,8 @@ class Lease:
 class RouterData:
     """What the router knows about its devices, by lowercase MAC address."""
 
-    wifi: set[str] = field(default_factory=set)
+    # Interface that each connected client of the router's own Wi-Fi is on
+    wifi: dict[str, str] = field(default_factory=dict)
     leases: dict[str, Lease] = field(default_factory=dict)
     leases_complete: bool = False
 
@@ -75,6 +76,16 @@ class RouterData:
             for mac, lease in self.leases.items()
             if lease.active and not lease.on_router_wifi
         }
+
+    @property
+    def interfaces(self) -> dict[str, str]:
+        """Return the interfaces that the active devices are connected to."""
+        ports = {
+            mac: lease.port
+            for mac, lease in self.leases.items()
+            if lease.active and lease.port
+        }
+        return ports | self.wifi
 
 
 def get_router_data(
@@ -99,12 +110,14 @@ def get_router_data(
             if result != 0:
                 raise CannotConnect("No command prompt after logging in")
 
-            output = ""
+            wifi = {}
             for index in WIFI_INTERFACES:
                 telnet.write(
                     f"wireless/show-stationinfo --wifi-index={index}\r\n".encode()
                 )
-                output += _read_until(telnet, _PROMPT).decode(errors="replace")
+                output = _read_until(telnet, _PROMPT).decode(errors="replace")
+                for mac in _DEVICES_REGEX.findall(output):
+                    wifi[_normalize(mac)] = f"wl{index}"
             if read_leases:
                 leases, leases_complete = _read_leases(telnet)
             with contextlib.suppress(OSError):
@@ -115,7 +128,7 @@ def get_router_data(
         raise CannotConnect(f"Connection to router failed: {err}") from err
 
     return RouterData(
-        wifi={_normalize(mac) for mac in _DEVICES_REGEX.findall(output)},
+        wifi=wifi,
         leases=leases,
         leases_complete=leases_complete,
     )

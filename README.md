@@ -42,6 +42,12 @@ Everything is managed from the Home Assistant UI, in `Settings > Devices & servi
   - The router has to run a slow command on every update for this, so increase the update interval if
     that causes problems. If you do, keep `Consider home` at least three times as long as the update
     interval. Otherwise, a failed update or two can make all trackers unavailable.
+- **Interface sensor:** each tracked device also has a sensor, disabled by default, with the router
+  interface it is or was last connected to: `wl0` (2.4 GHz Wi-Fi), `wl1` (5 GHz Wi-Fi), `eth…`
+  (cable) or `ext` (an extender or another access point). It can help to find out why a device shows
+  as home or away. To use it, open the integration's entities, show the disabled ones and enable it.
+  Unless wired devices and other access points are included, only `wl0` and `wl1` are updated, so a
+  device that moves to another access point keeps its last value.
 - **Rename a device or change its icon:** open its entity's settings.
 - **Change the host or credentials:** choose `Reconfigure` from the integration's menu.
 - **Remove:** choose `Delete` from the integration's menu.

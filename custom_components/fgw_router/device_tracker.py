@@ -13,7 +13,7 @@ from homeassistant.helpers.restore_state import RestoreEntity
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 from homeassistant.util import slugify
 
-from .const import CONF_DEVICE_NAMES, CONF_TRACKED_DEVICES
+from .const import CONF_DEVICE_NAMES, CONF_TRACKED_DEVICES, INTERFACE_SUFFIX
 from .coordinator import FGWConfigEntry, FGWCoordinator
 
 
@@ -22,12 +22,12 @@ async def async_setup_entry(
     entry: FGWConfigEntry,
     async_add_entities: AddConfigEntryEntitiesCallback,
 ) -> None:
-    """Create a tracker per selected device and remove the deselected ones."""
+    """Create a tracker per selected device and remove the deselected devices."""
     tracked = entry.options.get(CONF_TRACKED_DEVICES, [])
 
     registry = er.async_get(hass)
     for entity in er.async_entries_for_config_entry(registry, entry.entry_id):
-        if entity.unique_id not in tracked:
+        if entity.unique_id.removesuffix(INTERFACE_SUFFIX) not in tracked:
             registry.async_remove(entity.entity_id)
     _remove_untracked_devices(hass, entry, tracked)
 

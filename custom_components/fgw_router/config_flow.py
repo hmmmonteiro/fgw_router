@@ -130,7 +130,7 @@ def _log_if_incomplete(router_data: RouterData) -> None:
 def _selectable(router_data: RouterData, options: Mapping[str, Any]) -> set[str]:
     """Return the devices to list with the given options."""
     # The Wi-Fi client list briefly omits some devices, so use both sources
-    macs = router_data.wifi | {
+    macs = set(router_data.wifi) | {
         mac
         for mac, lease in router_data.leases.items()
         if lease.active and lease.on_router_wifi

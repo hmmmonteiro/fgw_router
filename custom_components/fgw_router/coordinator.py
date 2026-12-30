@@ -94,9 +94,9 @@ class FGWCoordinator(DataUpdateCoordinator[set[str]]):
 
         now = dt_util.utcnow()
         self.router_data = router_data
-        connected = router_data.wifi
+        connected = set(router_data.wifi)
         if self._include_lan:
-            connected = connected | router_data.lan
+            connected |= router_data.lan
         if self._poll_failed and self._last_success is not None:
             # Don't count the outage as time away, so devices can reconnect.
             # Do count one interval, or devices that left could stay home for as
